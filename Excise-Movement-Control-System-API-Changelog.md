@@ -17,7 +17,7 @@
 ### What impact does this have?
 * Third party developers can now subscribe to the EMCS API in the Sandbox environment via their Developer hub applications
 * Test users can be setup using the instructions in the [testing guide](https://developer.service.hmrc.gov.uk/guides/emcs-api-testing-guide/documentation/create-a-test-user.html)
-* The end points can be tested following the instructions in the [testing guide](https://developer.service.hmrc.gov.uk/guides/emcs-api-testing-guide/)
+* The endpoints can be tested following the instructions in the [testing guide](https://developer.service.hmrc.gov.uk/guides/emcs-api-testing-guide/)
 
 # 18 September 2023
 
