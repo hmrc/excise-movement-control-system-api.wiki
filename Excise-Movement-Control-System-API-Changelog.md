@@ -1,3 +1,30 @@
+# 09 November 2023
+
+## Updated API release to External Test (Sandbox)
+
+### Version released
+[0.35.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.35.0)
+
+### Updates
+
+* API Spec
+  * Removed all Existing SOAP API references
+  * Added new `updatedSince` query parameters to the get movements and get messages for a movement endpoints (documentation only, not currently implemented)
+  * Made `Content-Type` header mandatory for POST endpoints
+  * Made `Accept` header mandatory for all endpoints
+  * Added link to the testing guide
+  * Fixed query parameters in the get movements endpoint to be lowercase (LRN -> lrn, ERN -> ern, ARC -> arc)
+  * General overhaul of the API spec to ensure what is documented is what has been implemented, also based on some feedback from developers
+* Submit a message for a movement endpoint (POST [/customs/excise/movements/{lrn}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/postMessage))
+  * Added support for the IE837 message.
+  * Added support for the IE810 message.
+  * Further messages will be delivered by the 10/11/23 (IE813, IE819, IE871)
+
+### What impact does this have?
+* Clarification on polling process on movements or messages
+* Tidying up of the API spec in general to align with what's been implemented so far
+* New messages can be submitted for a movement (IE837, IE810)
+
 # 30 October 2023
 
 ## Initial release of API endpoints to External Test (Sandbox)
@@ -12,7 +39,7 @@
 * Submit a message for a movement endpoint (POST [/customs/excise/movements/{lrn}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/postMessage))
   * This currently only supports submission of an IE818.
   * Further messages will be delivered by the 10/11/23 (IE837, IE810, IE813, IE819, IE871)
-* Get messages for a movement endpoint (GET [/customes/excise/movements/{lrn}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages))
+* Get messages for a movement endpoint (GET [/customs/excise/movements/{lrn}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages))
 
 ### What impact does this have?
 * Third party developers can now subscribe to the EMCS API in the Sandbox environment via their Developer hub applications
