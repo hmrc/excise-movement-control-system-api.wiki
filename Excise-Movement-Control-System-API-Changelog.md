@@ -1,3 +1,20 @@
+# 10 November 2023
+
+## Updated API release to External Test (Sandbox)
+
+### Version released
+[0.38.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.38.0)
+
+### Updates
+
+* Submit a message for a movement endpoint (POST [/customs/excise/movements/{lrn}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/postMessage))
+  * Added support for the IE813 message.
+  * Added support for the IE819 message.
+  * Added support for the IE871 message.
+
+### What impact does this have?
+* New messages can be submitted for a movement (IE813, IE819, IE871)
+
 # 09 November 2023
 
 ## Updated API release to External Test (Sandbox)
