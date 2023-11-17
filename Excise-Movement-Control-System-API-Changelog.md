@@ -1,3 +1,18 @@
+# 17 November 2023
+
+## Updated API release to External Test (Sandbox)
+
+### Version released
+[0.40.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.40.0)
+
+### Updates
+
+* API Specification
+  * Added example XMLs and linked to them in the Submit draft movement endpoint (POST [/customs/excise/movements](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/submitMovement)) and Submit a message for a movement endpoint (POST [/customs/excise/movements/{lrn}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/postMessage)) examples. We tried to add the examples themselves to the API specification but for this to be supported we need to fully map out the XSD schema in the API specification file. Although this is possible, it would take some time and ideally shouldn't be a manual process. Instead we have added examples to the [GitHub repository](https://github.com/hmrc/excise-movement-control-system-api/tree/main/resources/public/api/conf/1.0/examples) and linked to them in the API specification.
+
+### What impact does this have?
+* More concise/complete examples are now available for testing purposes
+
 # 10 November 2023
 
 ## Updated API release to External Test (Sandbox)
