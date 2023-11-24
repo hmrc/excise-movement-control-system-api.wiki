@@ -1,3 +1,27 @@
+# 24 November 2023
+
+## Updated API release to External Test (Sandbox)
+
+### Version released
+[0.41.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.41.0)
+
+### Updates
+
+* Bugs
+  * The Submit draft movement endpoint (POST [/customs/excise/movements](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/submitMovement)) now handles submissions with duplicate LRNs for the same ERN correctly
+
+### What impact does this have?
+* If a movement has already been submitted for an ERN with a specific LRN, that LRN cannot be submitted again for that ERN if the movement already has an Administrative Reference Code (ARC) or the Consignee Id does not match the original movement that is still awaiting an ARC. This allows the movement to be re-submitted if the IE815 has failed validation and an asynchronous IE704 message has been received.
+* If a duplicate LRN is submitted for an ERN the following Bad Request (400) error response is returned:
+
+```json
+  {
+    "dateTime": "2023-11-24T17:44:12.264526",
+    "message": "Duplicate LRN error",
+    "debugMessage": "The local reference number LRNQA20230909022222 has already been used for another movement"
+  }
+```
+
 # 17 November 2023
 
 ## Updated API release to External Test (Sandbox)
