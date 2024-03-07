@@ -1,3 +1,65 @@
+# 07 March 2024
+
+## Major update API release to External Test (Sandbox)
+
+### Version released
+[0.87.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.87.0)
+
+### Additions
+
+* New endpoint added to get a specific movement using the new movementId (GET [/customs/excise/movements/{movementId}](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getMovement))
+
+  > This allows a single movement to be retrieved via the API
+
+### Updates
+
+* Changed the LRN to movementId in the API endpoints
+
+  > To follow a more standard pattern for a RESTful API and to be consistent with other HMRC APIs, the following endpoints have been updated to use a `movementId` instead of an `LRN`
+  > * (POST [/customs/excise/movements](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/submitMovement)) now returns the `movementId` following a successful submission
+  > * (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages))
+  > * (POST [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/postMessage))
+  > <br/>
+  > This also alleviates the need to have an ERN filter on the get messages for movement API endpoint
+
+* We now provide more scenarios for the test messages returned from the get messages endpoint (see [the testing guide](https://developer.service.hmrc.gov.uk/guides/emcs-api-testing-guide/documentation/test-scenarios.html#endpoint-get-all-messages-for-an-excise-movement-using-the-localreferencenumber))
+
+  > Instead of just returning an IE801 for each of the test LRNs, we now return different messages for different scenarios for each LRN e.g. an IE801 followed by an IE818
+
+* The `updatedSince` query parameter on the get movements endpoint (GET [/customs/excise/movements](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMovements)) and get messages for a movement endpoint (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages)) are now functional
+
+  > This allows movements and messages for a movement to be filtered so that only movements/messages that have been updated since the specified timestamp are returned.
+
+* Multiple EMCS enrolments are supported
+
+  > While it is still not possible to create a test user using the Create Test User API with multiple enrolments, we have added the capability to handle this.
+
+* More message types can now be received from the get messages for a movement endpoint (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages))
+
+  > The following messages can now be retrieved:
+  > * IE803
+  > * IE807
+  > * IE829
+  > * IE839
+  > * IE840
+  > * IE881
+  > * IE905
+
+* When simulating error responses by passing [well-known values](https://developer.service.hmrc.gov.uk/guides/emcs-api-testing-guide/documentation/test-scenarios.html#error-cases) in the XML messages (SendA400, SendA500 etc.), these are now namespace agnostic.
+
+  > Previously, this would only work when passed in the following format `<urn1:MessageIdentifier>SendA400</urn1:MessageIdentifier>`, but will now work with any format of the namespace e.g. `<MessageIdentifier xmlns="urn:publicid:-:EC:DGTAXUD:EMCS:PHASE4:TMS:V3.01">SendA400</MessageIdentifier>`
+
+* Error responses for API calls have all been made consistent
+
+  > Previously, there were some error responses that were being returned in different formats/JSON structures, these have all been made consistent
+
+### Removals
+
+* Removed the `X-Message-Type` header for the submit message for movement endpoint (POST [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/postMessage))
+
+  > There is no longer any need to include the `X-Message-Type` header when submitting further messages for a movement as this type is derived from the submitted message itself.
+
+
 # 24 November 2023
 
 ## Updated API release to External Test (Sandbox)
