@@ -1,3 +1,31 @@
+# 19 March 2024
+
+## Push Notifications and FS4.1 updates
+
+### Version released
+[0.97.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.97.0)
+
+### Additions
+
+* New endpoint added to get a specific message XML body for a movementId and messageId (GET [/customs/excise/movements/{movementId}/messages/{messageId}](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getMessage))
+
+  > This allows a single XML message to be retrieved
+
+### Updates
+
+* Updates for FS4.1 
+
+  > Message XSDs have been updated (schemas have updated from v3.01 to v3.13)
+  > <br/>
+  > Example message XMLs have been updated
+
+### Removals
+
+* Removed the `hash` from the get messages response
+
+  > This is only used for internal purposes so has been removed from the response
+
+
 # 07 March 2024
 
 ## Major update API release to External Test (Sandbox)
