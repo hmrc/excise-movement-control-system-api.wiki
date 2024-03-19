@@ -13,6 +13,11 @@
 
 ### Updates
 
+* Push notifications `boxId` now returned from POST [/customs/excise/movements](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/submitMovement)
+  > You can use this `boxId` to retrieve notifications via the [PPNS API](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/push-pull-notifications-api/1.0).
+  > <br/>
+  > **Note:** If you have previously subscribed to EMCS API, you will need to unsubscribe and resubscribe to get a boxId allocated
+
 * Updates for FS4.1 
 
   > Message XSDs have been updated (schemas have updated from v3.01 to v3.13)
