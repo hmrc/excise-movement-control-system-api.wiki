@@ -1,3 +1,83 @@
+# 20 June 2024
+
+## Updates based on third party developer's feedback
+
+### Version released
+[0.132.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.132.0)
+
+### Additions
+* A new query parameter `traderType` has been added to the get movements endpoint (GET [/customs/excise/movements](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMovements)) and get messages for a movement endpoint (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages)). This can be set to `consignee` or `consignor`.
+
+  > Without needing knowledge of what ERNs are present in a token, this allows movements/messages to be filtered for a consignor or consignee, based on whether any of the ERNs in the token match the consignor or consignee of the movement.
+
+* The Message response of the get messages for a movement endpoint (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages)) now includes a `recipient` field, which is the recipient ERN of the message.
+
+  > This allows the recipient of each message to be visible.
+ 
+* The full context of `/customs/excise` info has been prepended to the push notification message URI field
+
+  > Users no longer need to spend time prepending info.
+
+* Messages which have no associated movement within the API are now supported (i.e. submitted via the trader frontend or from migration from the old system)
+
+  > Movements will now be created for messages coming back from the downstream service that did not have a Movement object created via the API.
+
+* The `CorrelationIdentifier` is now extracted from the submitted IE815 XML message and populated back into the response messages for the well-known LRN test scenarios
+
+  > This makes the response messages slightly more coherent with what has been submitted in the Sandbox environment.
+
+* Added further example XMLs for IE803 and IE807
+
+  > Some examples were missing so these have been added
+
+### Updates
+
+* The well-known LRNs for the test scenarios, previously had to be submitted in groups before any messages were returned for any of the scenarios in that group. The well-known LRNs can now be submitted in any order and don’t have to be submitted in groups
+
+  > This vastly improves receiving the test response messages back for any scenario, submitted in any order. The response messages now also should come back quicker than the previous release.
+
+* When you submit a further message for a movement (POST [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/postMessage)) you now get the movement object back rather than an empty body
+
+  > Although, technically not required as a status of 202 is accepted, this now just includes the movement object the submission relates to.
+
+* Attempting to access a movement where the consignor or consignee ID is not in the authorisation bearer token responds with Forbidden
+
+  > This improves the error response to make more sense.
+
+* When a draft submission fails validation, the path to the field in error now shows the full path
+
+  > This was previously confusing as it wasn't clear where the validation error was.
+
+* Response formats and `dateTime` formats have been tidied up and made consistent
+
+  > These just help to tidy up the API specification and make sure it's aligned with what has been implemented.
+
+* All example XMLs now 3.13 up from 3.01
+
+  > There were a couple of example XMLs that hadn't been updated for FS4.1, these are all up to date.
+
+* Fixed a bug where IE704 messages were not being sent to the Push Pull Notification Service
+
+  > All received message types are now notified via the PPNS
+
+* Fixed a bug where line breaks were present in messages
+
+  > Some test response messages had line breaks in them, these have now all been tidied up.
+
+* Fixed a bug where an LRN was missing from the IE801 stub data
+
+  > An IE801 without an LRN is invalid so this just tidies up one of the test response messages.
+
+* Pre-validate trader API spec has been updated to correctly show that an array of products is allowed in the request
+
+  > This was a mistake in the API spec, this has now been made consistent
+
+### Removals
+
+* The movement `status` field has been removed from responses
+
+  > This was never set to anything other than `Accepted` so has been removed
+
 # 19 March 2024
 
 ## Push Notifications and FS4.1 updates
