@@ -1,3 +1,20 @@
+# 26 June 2024
+
+## Minor release with a couple of bug fixes
+
+### Version released
+[0.134.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.134.0)
+
+### Updates
+
+* Fixed a bug that didn't allow non-word characters to be specified in the `<CorrelationIdentifier>` in the submitted IE815
+
+  > This meant that the submitted `<CorrelationIdentifier>` was not returned in the response messages for the test scenarios if it had non-word characters 
+
+* Updated a confusing example in the get messages for a movement endpoint (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages))
+
+  > There was previously an example that showed an IE815 coming back as a response message but this was invalid, so this has been updated on the API Specification
+
 # 20 June 2024
 
 ## Updates based on third party developer's feedback
