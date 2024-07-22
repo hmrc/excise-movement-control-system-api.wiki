@@ -1,3 +1,25 @@
+# 22 July 2024
+
+## Testing for consignees, and further bug fixes
+
+### Version released
+[0.142.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.142.0)
+
+### Additions
+* The same stubbed messages in the [test scenarios](https://developer.service.hmrc.gov.uk/guides/emcs-api-testing-guide/documentation/test-scenarios.html#get-messages-test-scenarios) are now returned for both the consignor and consignee.
+
+  > This allows testing for consignees, when calling the get messages for a movement endpoint (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages))
+
+### Updates
+
+* The stubbed responses in the [test scenarios](https://developer.service.hmrc.gov.uk/guides/emcs-api-testing-guide/documentation/test-scenarios.html#get-messages-test-scenarios) now actually return responses that include the original Consignor and Consignee of the submitted IE815
+
+  > This fixes an issue that some of the responses were erroneously returning AT00* as Trader Ids, but also means that the test responses align better with what has been submitted in the IE815.
+
+* An issue has been fixed where constantly polling the get movements endpoint (GET [/customs/excise/movements](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMovements)) and the get messages for a movement endpoint (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages)) with the `updatedSince` query parameter, was always being throttled, meaning the message were not being retrieved from the stub.
+
+  > This now allows messages to be retrieved from the stub correctly, when polling this way.
+
 # 26 June 2024
 
 ## Minor release with a couple of bug fixes
