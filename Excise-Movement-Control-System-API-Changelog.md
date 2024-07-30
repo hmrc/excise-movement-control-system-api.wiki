@@ -1,3 +1,16 @@
+# 30 July 2024
+
+## Add `lastUpdated` in Movement object responses
+
+### Version released
+[0.144.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.144.0)
+
+### Updates
+
+* The movement object response in the get movements endpoint (GET [/customs/excise/movements](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMovements)) and the get messages for a movement endpoint (GET [/customs/excise/movements/{movementId}/messages](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Movements/operation/getAllMessages)) has been updated to include the `lastUpdated` field
+
+  > This can be used when polling for updated movements and messages, if you use the latest `lastUpdated` from the get movements response, you can us that as the `updatedSince` in the next call to ensure you only get updated movements since the most recently updated movement.
+
 # 22 July 2024
 
 ## Testing for consignees, and further bug fixes
