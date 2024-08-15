@@ -1,3 +1,16 @@
+# 15 August 2024
+
+## Bugfixes and performance enhancements
+
+### Version released
+[0.155.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.155.0)
+
+### Updates
+
+* This resolves an issue where the consignee was wrongly assigned after an IE813 is submitted in the EU and the destination is subsequently changed.
+
+* This also fixes the permission to access the movement/messages to also consider ERNs that aren't the consignor or the consignee of the movement but are marked as a recipient for one of the messages in the movement.
+
 # 30 July 2024
 
 ## Add `lastUpdated` in Movement object responses
