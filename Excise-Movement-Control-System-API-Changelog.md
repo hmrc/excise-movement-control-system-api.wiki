@@ -1,3 +1,18 @@
+# 19 November 2024
+
+## Subscribe or unsubscribe an ERN to receive Push/Pull notifications
+
+### Version released
+[0.200.0](https://github.com/hmrc/excise-movement-control-system-api/releases/tag/v0.200.0)
+
+### Updates
+
+* Added two new endpoints: 
+
+[POST customs/excise/erns/{ern}/subscription](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Subscribe/operation/subscribeErn)
+
+[DELETE customs/excise/erns/{ern}/subscription](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/excise-movement-control-system-api/1.0/oas/page#tag/Unsubscribe/operation/unsubscribeErn) 
+
 # 15 August 2024
 
 ## Bugfixes and performance enhancements
